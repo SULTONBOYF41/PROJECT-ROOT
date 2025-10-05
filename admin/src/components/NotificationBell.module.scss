@@ -1,0 +1,99 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.wrapper {
+  position: relative;
+}
+
+.button {
+  border: none;
+  background: $color-surface;
+  color: $color-primary;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  box-shadow: $shadow-border;
+  position: relative;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  padding: 0 5px;
+  height: 18px;
+  font-size: 0.7rem;
+  border-radius: 999px;
+  background: $color-danger;
+  color: #fff;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  right: 0;
+  width: 320px;
+  display: grid;
+  gap: 1rem;
+  z-index: 20;
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  max-height: 320px;
+  overflow: auto;
+  @include hide-scrollbar;
+
+  p {
+    color: $color-muted;
+    text-align: center;
+  }
+}
+
+.item {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  border-radius: $radius-md;
+  background: rgba(194, 24, 7, 0.05);
+  color: inherit;
+  transition: background $transition-base;
+
+  strong {
+    display: block;
+    color: $color-primary-dark;
+  }
+
+  span {
+    color: $color-muted;
+    font-size: 0.85rem;
+  }
+
+  time {
+    justify-self: flex-end;
+    color: $color-muted;
+    font-size: 0.75rem;
+  }
+
+  &:hover {
+    background: rgba(194, 24, 7, 0.12);
+  }
+}

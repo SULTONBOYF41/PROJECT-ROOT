@@ -1,0 +1,94 @@
+@use '../styles/variables' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: $shadow-soft;
+  border-radius: $radius-lg;
+  padding: 1.5rem;
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+  }
+
+  p {
+    color: $color-muted;
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  select,
+  button {
+    border: none;
+    background: $color-surface;
+    padding: 0.75rem 1rem;
+    border-radius: $radius-md;
+    box-shadow: $shadow-border;
+    font-weight: 500;
+  }
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-md;
+  background: rgba($color-primary, 0.08);
+  color: $color-primary;
+
+  input {
+    border: none;
+    background: transparent;
+    outline: none;
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.paginationWrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.customerCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  small {
+    color: $color-muted;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding-inline: 1rem;
+  }
+}

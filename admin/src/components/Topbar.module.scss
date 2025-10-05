@@ -1,0 +1,90 @@
+@use "sass:color";
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: $radius-lg;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: $shadow-soft;
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 1.5rem;
+  z-index: 5;
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.title {
+  font-family: $font-family-display;
+  font-size: 1.75rem;
+  @include text-gradient(color.adjust($color-primary, $lightness: 15%), $color-primary-dark);
+}
+
+.subtitle {
+  color: $color-muted;
+  max-width: 520px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: $radius-md;
+  background: rgba(194, 24, 7, 0.07);
+  color: $color-primary;
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    min-width: 160px;
+    color: $color-text;
+
+    &::placeholder {
+      color: rgba($color-primary, 0.6);
+    }
+  }
+}
+
+.branchSelect {
+  border: none;
+  background: $color-surface;
+  padding: 0.7rem 1rem;
+  border-radius: $radius-md;
+  box-shadow: $shadow-border;
+  font-weight: 500;
+  color: $color-primary;
+}
+
+@media (max-width: 1024px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    flex: 1;
+  }
+}

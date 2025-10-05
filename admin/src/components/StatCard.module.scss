@@ -1,0 +1,98 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto -40% -30% auto;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at center, rgba($color-primary, 0.22), transparent 65%);
+    pointer-events: none;
+  }
+}
+
+.icon {
+  width: 54px;
+  height: 54px;
+  border-radius: $radius-md;
+  background: rgba($color-primary, 0.12);
+  color: $color-primary;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  color: $color-muted;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: $font-family-display;
+}
+
+.caption {
+  color: $color-muted;
+}
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: $radius-md;
+  background: rgba($color-primary, 0.08);
+  color: $color-primary;
+
+  span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  strong {
+    font-size: 1rem;
+  }
+
+  &.negative {
+    background: rgba($color-danger, 0.1);
+    color: $color-danger;
+  }
+
+  &.positive {
+    background: rgba($color-success, 0.12);
+    color: $color-success;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .trend {
+    grid-column: span 2;
+    align-items: flex-start;
+  }
+}

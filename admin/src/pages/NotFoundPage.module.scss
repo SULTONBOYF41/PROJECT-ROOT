@@ -1,0 +1,21 @@
+@use '../styles/variables' as *;
+
+.wrapper {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+
+  > div {
+    max-width: 400px;
+    text-align: center;
+    padding: 2.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+  }
+}

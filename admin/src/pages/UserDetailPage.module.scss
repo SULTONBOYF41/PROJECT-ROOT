@@ -1,0 +1,86 @@
+@use '../styles/variables' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: $color-primary;
+  font-weight: 600;
+}
+
+.card {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  p {
+    color: $color-muted;
+  }
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  background: rgba($color-primary, 0.12);
+  color: $color-primary;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+}
+
+.details {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  div {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  dt {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: $color-muted;
+  }
+
+  dd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.empty {
+  padding: 3rem;
+  display: grid;
+  gap: 1rem;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: $radius-lg;
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding-inline: 1rem;
+  }
+}

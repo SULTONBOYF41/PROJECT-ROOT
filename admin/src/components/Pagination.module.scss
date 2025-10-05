@@ -1,0 +1,36 @@
+@use '../styles/variables' as *;
+
+.pagination {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: $shadow-border;
+  color: $color-primary;
+
+  span {
+    font-weight: 500;
+  }
+
+  button {
+    border: none;
+    background: rgba($color-primary, 0.12);
+    color: $color-primary;
+    padding: 0.55rem 1.2rem;
+    border-radius: $radius-md;
+    font-weight: 600;
+    transition: background $transition-base, transform $transition-base;
+
+    &:hover:not(:disabled) {
+      background: rgba($color-primary, 0.2);
+      transform: translateY(-1px);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}

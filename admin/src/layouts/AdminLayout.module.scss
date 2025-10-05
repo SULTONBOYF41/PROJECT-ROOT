@@ -1,0 +1,39 @@
+@use '../styles/variables' as *;
+
+.layout {
+  --sidebar-width: 240px;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+  background: linear-gradient(140deg, rgba(255, 235, 238, 0.85), rgba(255, 255, 255, 0.95));
+  transition: grid-template-columns $transition-slow;
+}
+
+.collapsed {
+  --sidebar-width: 84px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1.5rem 3rem;
+  overflow: hidden;
+  transition: padding $transition-base;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .main {
+    padding: 1rem;
+  }
+}

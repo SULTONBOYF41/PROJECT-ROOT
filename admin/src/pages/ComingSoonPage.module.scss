@@ -1,0 +1,25 @@
+@use '../styles/variables' as *;
+
+.wrapper {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2rem;
+
+  > div {
+    max-width: 420px;
+    text-align: center;
+    padding: 2.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    color: $color-primary;
+  }
+
+  p {
+    color: $color-muted;
+  }
+}
